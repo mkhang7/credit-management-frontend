@@ -1,0 +1,30 @@
+<div class="login-container">
+  <mat-card class="login-card animate-fade-in">
+    <mat-card-header>
+      <mat-card-title>HỆ THỐNG QUẢN LÝ TÍN CHỈ</mat-card-title>
+      <mat-card-subtitle>Vui lòng đăng nhập để tiếp tục</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onLogin()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mã đăng nhập / Tài khoản</mat-label>
+          <input matInput name="username" [(ngModel)]="loginData.username" placeholder="Ví dụ: SV202601" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mật khẩu</mat-label>
+          <input matInput type="password" name="password" [(ngModel)]="loginData.password" placeholder="••••••••" required>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="error-box">
+          {{ errorMessage }}
+        </div>
+
+        <button mat-raised-button color="primary" class="full-width login-btn" type="submit">
+          Đăng Nhập
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
